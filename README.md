@@ -617,3 +617,17 @@ The E2E suite talks to a real Joplin Desktop via the Web Clipper API and exercis
 | `import_from_file` | Write | Import files/directories (MD, HTML, CSV, TXT, JEX) |
 | **System Tools** | | |
 | `ping_joplin` | Read | Test connectivity |
+
+### Optional image attachments (fork)
+
+Enable `"attach_image": true` in the existing `tools` configuration.
+The tool also requires `edit_note` to be enabled and honors notebook allowlists.
+It embeds a Joplin resource using a direct public HTTPS image URL or raw base64
+image bytes. No server-local file paths, redirects, or private network addresses
+are accepted. Images are limited to 8 MiB and 20 megapixels (static PNG, JPEG,
+WebP, GIF); identical attachments created by this tool are deduplicated per note.
+Use `position` to prepend or append, or `replace_text` to replace a unique
+existing snippet. URL sources are recorded without query strings. The tool is
+disabled by default. Image bytes, including embedded metadata, are preserved.
+A note update is not atomic with resource creation; an interrupted update may
+leave an unattached resource. Verify the note before retrying.
