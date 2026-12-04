@@ -215,7 +215,7 @@ class JoplinMCPConfig:
         "JOPLIN_SSL_VERIFY": "JOPLIN_VERIFY_SSL",
     }
 
-    # Default tool configurations - optimised for LLMs (26 tools total)
+    # Default tool configurations - optimised for LLMs (27 tools total)
     DEFAULT_TOOLS = {
         # Finding notes (8 tools enabled by default, 1 disabled)
         "find_notes": True,  # Find notes by text content
@@ -229,6 +229,7 @@ class JoplinMCPConfig:
         # Managing notes (3 tools)
         "create_note": True,  # Create new note
         "update_note": True,  # Update existing note
+        "attach_image": False,  # Explicit opt-in for remote image retrieval
         "edit_note": True,  # Precision edit note content (find/replace, append, prepend)
         "delete_note": False,  # Delete note - disabled by default (destructive)
         # Managing notebooks (4 tools)
@@ -265,7 +266,7 @@ class JoplinMCPConfig:
             "get_note_resources",
             "get_links",
         ],
-        "notes": ["create_note", "update_note", "edit_note", "delete_note"],
+        "notes": ["create_note", "update_note", "edit_note", "attach_image", "delete_note"],
         "notebooks": [
             "list_notebooks",
             "create_notebook",

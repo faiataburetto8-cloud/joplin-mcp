@@ -1080,7 +1080,7 @@ class TestConfigToolConfiguration:
         disabled_tools = config.get_disabled_tools()
         assert len(enabled_tools) + len(disabled_tools) == len(config.DEFAULT_TOOLS)
         assert len(enabled_tools) == 19
-        assert len(disabled_tools) == 7
+        assert len(disabled_tools) == 8
 
         # Check specific tools
         assert config.is_tool_enabled("find_notes")
